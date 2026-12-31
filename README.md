@@ -92,17 +92,6 @@ The included replay cache uses atomic file creation and works for a single relay
 
 Keep the relay's outbound firewall restrictive. The application rejects non-public DNS results and pins an address, but an egress firewall is still a valuable independent control. Permit only required outbound ports and destinations where operationally practical. Review DNS resolver behavior, IPv6 routing, cloud metadata protections, and provider-specific special-use ranges for your environment.
 
-## WordPress configuration
-
-On the WordPress side, set:
-
-```php
-define( 'SHP_KEY_ID', 'wordpress-prod-01' );
-define( 'SHP_SHARED_SECRET', 'THE_EXACT_SAME_RANDOM_SECRET_AS_THE_RELAY' );
-```
-
-Place the constants in `wp-config.php` above the “stop editing” line. They override credentials stored in plugin settings. The relay URL must be HTTPS.
-
 ## Protocol summary
 
 The WordPress client POSTs JSON with headers `X-SHP-Key-Id`, `X-SHP-Timestamp`, `X-SHP-Nonce`, and `X-SHP-Signature`. Signature canonical form:
